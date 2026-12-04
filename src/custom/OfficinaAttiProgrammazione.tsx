@@ -4,18 +4,20 @@ const __mk = customTicker("OfficinaAttiProgrammazione");
 const { setTimeout, setInterval, clearTimeout, clearInterval } = customTimers("OfficinaAttiProgrammazione");
 import { useState } from "react";
 import { Button, Drawer, Field, TextInput, TextArea, Checkbox, useTable, usePrototype } from "../floware";
+const ABBINAMENTI = [["1. Presentazione DUP", "Presentazione del DUP"], ["2. Nota di aggiornamento DUP", "Nota di aggiornamento del DUP, se necessaria"], ["3. Bilancio di previsione", "Approvazione del bilancio di previsione"], ["4. PEG e raccordo gestionale", "Predisposizione del PEG e raccordo gestionale"], ["5. Adozione e pubblicazione PIAO", "Adozione e pubblicazione del PIAO"]];
 export default function OfficinaAttiProgrammazione({ pageId, rowIndex, close }) {__mk();
  const table = useTable(pageId);
  const calendario = useTable("scadenze-programmazione");
- const { notify } = usePrototype();
+ const { notify, navigate, openDetail } = usePrototype();
  const [oggetto, setOggetto] = useState("");
  const [organo, setOrgano] = useState("");
  const [esercizio, setEsercizio] = useState("");
  const [data, setData] = useState("");
- const [testo, setTesto] = useState("");
  const [revisionata, setRevisionata] = useState(false);
  if (!table) return null;
  const r = table.rows[rowIndex];
+ const nomi = ["Fase","Ufficio","Termine da verificare","Riferimenti","Verifica normativa","Contenuti istruttori","Bozza","Stato"];
+ if (!r || nomi.some(n => (__mk(), table.column(n) < 0))) return <Drawer title="Fase non disponibile" onClose={close}><p>Controllare le colonne del percorso.</p></Drawer>;
  const iFase = table.column("Fase");
  const iUfficio = table.column("Ufficio");
  const iTermine = table.column("Termine da verificare");
@@ -24,22 +26,26 @@ export default function OfficinaAttiProgrammazione({ pageId, rowIndex, close }) 
  const iCont = table.column("Contenuti istruttori");
  const iBozza = table.column("Bozza");
  const iStato = table.column("Stato");
- if (!r || [iFase,iUfficio,iTermine,iRif,iVer,iCont,iBozza,iStato].some(i => (__mk(), i < 0))) return <Drawer title="Fase non disponibile" onClose={close}><p>Controllare le colonne del percorso.</p></Drawer>;
- const mancanti = [["Oggetto",oggetto],["Organo competente",organo],["Esercizio",esercizio],["Ufficio",r[iUfficio]],["Riferimenti",r[iRif]],["Verifica normativa",r[iVer]],["Contenuti istruttori",r[iCont]]].filter(c => (__mk(), !c[1].trim())).map(c => (__mk(), c[0]));
- const modifica = (indice, valore) => {__mk(); table.setCell(rowIndex, indice, valore); table.setCell(rowIndex, iBozza, ""); table.setCell(rowIndex, iStato, "In istruttoria"); setTesto(""); setRevisionata(false); };
+ const nome = r[iFase];
+ const coppia = ABBINAMENTI.find(c => (__mk(), c[0] === nome));
+ const descrizione = coppia ? coppia[1] : "Percorso: " + nome;
+ const iDescrizione = calendario ? calendario.column("Descrizione") : -1;
+ const collegate = calendario && iDescrizione >= 0 ? calendario.rows.map((voce, indice) => ((__mk(), { voce, indice }))).filter(v => (__mk(), v.voce[iDescrizione] === descrizione || v.voce[iDescrizione] === "Percorso: " + nome)) : [];
+ const disponibile = calendario && ["Descrizione","Data","Ufficio","Responsabile","Riferimento normativo","Ricorrenza","Completata","Revisione normativa"].every(n => (__mk(), calendario.column(n) >= 0));
+ const compilato = valore => (__mk(), Boolean(valore.trim() && valore.trim() !== "—"));
+ const completa = [oggetto,organo,esercizio,r[iVer],r[iCont],r[iRif]].every(compilato);
+ const modifica = (indice, valore) => {__mk(); table.setCell(rowIndex,indice,valore); table.setCell(rowIndex,iBozza,""); table.setCell(rowIndex,iStato,"In istruttoria"); setRevisionata(false); };
+ const apri = indice => {__mk(); close(); navigate("scadenze-programmazione"); openDetail("scadenze-programmazione",indice); };
+ const crea = () => {__mk();
+ if (!disponibile || !data || collegate.length) return;
+ if (calendario.rows.length >= 30) { notify("Scadenzario pieno: aggiornare una voce esistente."); return; }
+ calendario.addRow({ Descrizione: descrizione, Data: data, Ufficio: r[iUfficio], Responsabile: "Ufficio referente", "Riferimento normativo": r[iRif], Ricorrenza: "nessuna", Completata: "—", "Revisione normativa": "—" });
+ notify("Scadenza creata, non verificata. Documentare separatamente la revisione umana.");
+ };
  const genera = () => {__mk();
- const bozza = "BOZZA ISTRUTTORIA — NON COSTITUISCE ATTO ADOTTATO\nFase: " + r[iFase] + "\nOggetto: " + oggetto + "\nEsercizio: " + esercizio + "\nOrgano proposto, da confermare: " + organo + "\nUfficio: " + r[iUfficio] + "\nPremesse e riferimenti: " + r[iRif] + "\nVerifica umana delle fonti: " + r[iVer] + "\nTermine da verificare: " + r[iTermine] + "\nIstruttoria, raccordo con le fasi precedenti, obiettivi, risorse, proposta di dispositivo e allegati:\n" + r[iCont] + "\nPrima dell’uso: controllare competenza, coerenza DUP-bilancio-PIAO, pareri dovuti, allegati, copertura e adempimenti di pubblicazione. Nessuna adozione o pubblicazione automatica.";
- setTesto(bozza); setRevisionata(false); table.setCell(rowIndex,iBozza,bozza); table.setCell(rowIndex,iStato,"Bozza da revisionare");
+ if (!completa) return;
+ const bozza = "BOZZA ISTRUTTORIA — NON COSTITUISCE ATTO ADOTTATO\nFase: " + nome + "\nOggetto: " + oggetto + "\nEsercizio: " + esercizio + "\nOrgano proposto da confermare: " + organo + "\nUfficio: " + r[iUfficio] + "\nRiferimenti da verificare: " + r[iRif] + "\nVerifica umana dichiarata: " + r[iVer] + "\nTermine indicativo: " + r[iTermine] + "\nContenuti istruttori: " + r[iCont] + "\nControllare competenza, raccordi, pareri, risorse, allegati e pubblicazione. Nessuna adozione automatica.";
+ table.setCell(rowIndex,iBozza,bozza); table.setCell(rowIndex,iStato,"Bozza da revisionare"); setRevisionata(false);
  };
- const collega = () => {__mk();
- if (!calendario || !data || !r[iVer].trim()) return;
- const nomi = ["Descrizione","Data","Ufficio","Responsabile","Riferimento normativo","Ricorrenza","Completata"];
- if (nomi.some(n => (__mk(), calendario.column(n) < 0))) { notify("Colonne dello scadenzario non disponibili."); return; }
- const descrizione = "Percorso: " + r[iFase];
- if (calendario.findRows("Descrizione",descrizione).length) { notify("Fase già collegata: aggiorna la voce nello scadenzario."); return; }
- if (calendario.rows.length >= 30) { notify("Scadenzario pieno: aggiorna una voce esistente."); return; }
- calendario.addRow({ Descrizione: descrizione, Data: data, Ufficio: r[iUfficio], Responsabile: "Ufficio referente", "Riferimento normativo": r[iRif], Ricorrenza: "nessuna", Completata: "—" });
- notify("Scadenza inserita. Le modifiche successive vanno riportate anche nello scadenzario.");
- };
- return <Drawer title={r[iFase]} onClose={close} footer={<Button onClick={close}>Chiudi</Button>}><div className="grid gap-4"><p>Modello istruttorio della fase selezionata, non atto definitivo. Verificare fonti ufficiali, proroghe, dimensione dell’ente e linee guida applicabili. Nessuna verifica online automatica.</p><Field label="Termine indicativo">{r[iTermine]}</Field><TextArea label="Riferimenti aggiornabili" value={r[iRif]} onChange={v => (__mk(), modifica(iRif,v))} /><TextArea label="Verifica umana: data, fonte ufficiale consultata, versione ed esito" value={r[iVer]} onChange={v => (__mk(), modifica(iVer,v))} /><TextInput label="Esercizio o triennio" value={esercizio} onChange={v => {__mk();setEsercizio(v);setRevisionata(false);setTesto("");}} /><TextInput label="Oggetto" value={oggetto} onChange={v => {__mk();setOggetto(v);setRevisionata(false);setTesto("");}} /><TextInput label="Organo competente proposto" value={organo} onChange={v => {__mk();setOrgano(v);setRevisionata(false);setTesto("");}} /><TextArea label="Contenuti: raccordi, obiettivi, risorse, dispositivo, pareri e allegati pertinenti" value={r[iCont]} onChange={v => (__mk(), modifica(iCont,v))} rows={6} /><p>{mancanti.length ? "Da completare: " + mancanti.join(", ") : "Campi minimi compilati; il controllo non certifica correttezza giuridica."}</p><Button disabled={mancanti.length > 0} onClick={genera}>Genera bozza della fase</Button>{(testo || r[iBozza]) && <><TextArea label="Bozza da rivedere integralmente" rows={12} value={testo || r[iBozza]} onChange={v => {__mk();setTesto(v);table.setCell(rowIndex,iBozza,v);table.setCell(rowIndex,iStato,"Bozza da revisionare");setRevisionata(false);}} /><Checkbox label="Dichiaro la revisione umana di contenuto, fonti, competenza, pareri e allegati" checked={revisionata} onChange={setRevisionata} /><Button disabled={!revisionata} onClick={() => {__mk();table.setCell(rowIndex,iStato,"Bozza revisionata");notify("Revisione dichiarata. Non equivale ad adozione dell’atto.");}}>Registra revisione della bozza</Button></>}<TextInput label="Data effettiva verificata per lo scadenzario" type="date" value={data} onChange={setData} /><Button disabled={!data || !r[iVer].trim() || !calendario} onClick={collega}>Collega la scadenza</Button><p>Le bozze salvate sono incluse nell’esportazione della riga in PDF o Word disponibile nella pagina. Dati solo in memoria.</p></div></Drawer>;
+ return <Drawer title={nome} onClose={close} footer={<Button onClick={close}>Chiudi</Button>}><div className="grid gap-4"><p>Verificare personalmente fonti vigenti, termini, proroghe e regime dell’ente. Nessun controllo giuridico automatico.</p><Field label="Termine indicativo">{r[iTermine]}</Field><div className="grid gap-2 border-y border-(--mk-divider) py-3"><h3 className="font-medium">Scadenza della fase</h3>{collegate.map(v => (__mk(), <Button key={v.indice} onClick={() => (__mk(), apri(v.indice))}>Apri scadenza: {v.voce[iDescrizione]}</Button>))}{!collegate.length && <><p>Nessuna voce corrispondente trovata. Prima di creare, controllare eventuali descrizioni rinominate nello scadenzario.</p><TextInput label="Data proposta, da verificare" type="date" value={data} onChange={setData} /><Button disabled={!data || !disponibile} onClick={crea}>Crea scadenza collegata</Button></>}<p className="text-sm text-(--mk-muted)">Creare o aprire una voce non conferma data o riferimenti. Le modifiche successive non sono sincronizzate.</p><Button variant="link" onClick={() => {__mk();close();navigate("scadenze-programmazione");}}>Apri lo scadenzario</Button></div><TextArea label="Riferimenti aggiornabili" value={r[iRif]} onChange={v => (__mk(), modifica(iRif,v))} /><TextArea label="Verifica umana: data, fonte, versione ed esito" value={r[iVer]} onChange={v => (__mk(), modifica(iVer,v))} /><TextInput label="Esercizio o triennio" value={esercizio} onChange={v => {__mk();setEsercizio(v);modifica(iBozza,"");}} /><TextInput label="Oggetto" value={oggetto} onChange={v => {__mk();setOggetto(v);modifica(iBozza,"");}} /><TextInput label="Organo competente proposto" value={organo} onChange={v => {__mk();setOrgano(v);modifica(iBozza,"");}} /><TextArea label="Contenuti istruttori, raccordi, risorse, pareri e allegati" value={r[iCont]} onChange={v => (__mk(), modifica(iCont,v))} rows={6} /><Button disabled={!completa} onClick={genera}>Genera bozza della fase</Button>{compilato(r[iBozza]) && <><TextArea label="Bozza da rivedere integralmente" rows={10} value={r[iBozza]} onChange={v => {__mk();table.setCell(rowIndex,iBozza,v);table.setCell(rowIndex,iStato,"Bozza da revisionare");setRevisionata(false);}} /><Checkbox label="Dichiaro la revisione umana della bozza" checked={revisionata} onChange={setRevisionata} /><Button disabled={!revisionata} onClick={() => {__mk();table.setCell(rowIndex,iStato,"Bozza revisionata");notify("Revisione dichiarata, non adozione dell’atto.");}}>Registra revisione della bozza</Button></>}<p className="text-sm text-(--mk-muted)">Dati solo in memoria. Le bozze sono incluse nelle esportazioni della pagina; i file restano nel browser.</p></div></Drawer>;
 }

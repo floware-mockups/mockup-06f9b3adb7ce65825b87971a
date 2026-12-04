@@ -386,7 +386,58 @@
         "Completata",
         "Revisione normativa"
       ],
-      "rows": [],
+      "rows": [
+        [
+          "Presentazione del DUP",
+          "31/07/2026",
+          "Ragioneria e uffici di settore",
+          "Ufficio Lumo",
+          "Decreto legislativo 18 agosto 2000, n. 267, articolo 170; decreto legislativo 23 giugno 2011, n. 118, allegato 4/1",
+          "ogni anno",
+          "—",
+          "—"
+        ],
+        [
+          "Nota di aggiornamento del DUP, se necessaria",
+          "15/11/2026",
+          "Ragioneria e uffici di settore",
+          "Ufficio Vela",
+          "Decreto legislativo 18 agosto 2000, n. 267, articolo 170; decreto legislativo 23 giugno 2011, n. 118, allegato 4/1",
+          "ogni anno",
+          "—",
+          "—"
+        ],
+        [
+          "Approvazione del bilancio di previsione",
+          "31/12/2026",
+          "Ragioneria",
+          "Ufficio Nubi",
+          "Decreto legislativo 18 agosto 2000, n. 267, articoli 151, 162 e 174; decreto legislativo 23 giugno 2011, n. 118",
+          "ogni anno",
+          "—",
+          "—"
+        ],
+        [
+          "Predisposizione del PEG e raccordo gestionale",
+          "20/01/2027",
+          "Ragioneria e direzione",
+          "Ufficio Seta",
+          "Decreto legislativo 18 agosto 2000, n. 267, articolo 169; decreto legislativo 23 giugno 2011, n. 118, allegato 4/1",
+          "ogni anno",
+          "—",
+          "—"
+        ],
+        [
+          "Adozione e pubblicazione del PIAO",
+          "31/01/2027",
+          "Segreteria, personale e uffici di settore",
+          "Ufficio Riva",
+          "Decreto-legge 9 giugno 2021, n. 80, articolo 6, convertito dalla legge 6 agosto 2021, n. 113; decreto del Presidente della Repubblica 24 giugno 2022, n. 81; decreto ministeriale 30 giugno 2022, n. 132",
+          "ogni anno",
+          "—",
+          "—"
+        ]
+      ],
       "form": [],
       "kind": "deadlines",
       "deadlines": {
@@ -512,9 +563,17 @@
   },
   "custom": [
     {
+      "name": "RevisioneScadenzeNormative",
+      "title": "Revisione umana delle scadenze",
+      "description": "Registrazione della fonte puntuale e della verifica umana, con invalidazione quando cambiano i dati della scadenza.",
+      "role": "section",
+      "pageId": "scadenze-programmazione",
+      "position": "top"
+    },
+    {
       "name": "RaccordoProgrammazione",
       "title": "Percorso di programmazione",
-      "description": "Collegamento dal calendario alle fasi di programmazione.",
+      "description": "Raccordo visibile dalle scadenze alle fasi collegate.",
       "role": "section",
       "pageId": "scadenze-programmazione",
       "position": "top"
@@ -522,17 +581,9 @@
     {
       "name": "OfficinaAttiProgrammazione",
       "title": "Istruttoria e bozza della fase",
-      "description": "Modello compilabile con controllo di completezza, revisione dichiarata e raccordo allo scadenzario.",
+      "description": "Dettaglio della fase con bozza e apertura o creazione della scadenza corrispondente.",
       "role": "detail",
       "pageId": "percorso-programmazione"
-    },
-    {
-      "name": "RevisioneScadenzeNormative",
-      "title": "Revisione umana delle scadenze",
-      "description": "Registrazione della fonte puntuale e della verifica umana, con invalidazione quando cambiano i dati della scadenza.",
-      "role": "section",
-      "pageId": "scadenze-programmazione",
-      "position": "top"
     }
   ]
 }
