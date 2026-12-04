@@ -30,7 +30,10 @@
         "Servizio",
         "Esito",
         "Responsabile",
-        "Data verifica"
+        "Data verifica",
+        "Tipologia atto",
+        "Contesto verifica",
+        "Seduta / riferimento albo"
       ],
       "rows": [
         [
@@ -38,56 +41,80 @@
           "Servizi Nubi",
           "Avviso",
           "Ufficio Lumo",
-          "18/03/2026"
+          "18/03/2026",
+          "Delibera di Giunta",
+          "Iscritta all’ordine del giorno",
+          "Seduta del 20/03/2026"
         ],
         [
           "Delibera Lumo-018",
           "Bilancio Vela",
           "Bloccante",
           "Ufficio Nubi",
-          "18/03/2026"
+          "18/03/2026",
+          "Delibera di Consiglio",
+          "Iscritta all’ordine del giorno",
+          "Seduta del 20/03/2026"
         ],
         [
           "Determina Nubi-107",
           "Lavori Vela",
           "Superato",
           "Ufficio Lumo",
-          "17/03/2026"
+          "17/03/2026",
+          "Determina",
+          "Pubblicata all’albo",
+          "Pubblicazione del 17/03/2026"
         ],
         [
           "Delibera Seta-031",
           "Ambiente Lumo",
           "Avviso",
           "Ufficio Vela",
-          "17/03/2026"
+          "17/03/2026",
+          "Delibera di Giunta",
+          "Iscritta all’ordine del giorno",
+          "Seduta del 19/03/2026"
         ],
         [
           "Determina Brina-064",
           "Acquisti Nubi",
           "Bloccante",
           "Ufficio Seta",
-          "16/03/2026"
+          "16/03/2026",
+          "Determina",
+          "Pubblicata all’albo",
+          "Pubblicazione del 16/03/2026"
         ],
         [
           "Delibera Riva-025",
           "Servizi Vela",
           "Superato",
           "Ufficio Brina",
-          "16/03/2026"
+          "16/03/2026",
+          "Delibera di Consiglio",
+          "Iscritta all’ordine del giorno",
+          "Seduta del 19/03/2026"
         ],
         [
           "Determina Menta-089",
           "Bilancio Seta",
           "Avviso",
           "Ufficio Riva",
-          "15/03/2026"
+          "15/03/2026",
+          "Determina",
+          "Pubblicata all’albo",
+          "Pubblicazione del 15/03/2026"
         ],
         [
           "Delibera Alba-013",
           "Lavori Nubi",
           "Superato",
           "Ufficio Menta",
-          "15/03/2026"
+          "15/03/2026",
+          "Delibera di Giunta",
+          "Iscritta all’ordine del giorno",
+          "Seduta del 18/03/2026"
         ]
       ],
       "form": [
@@ -95,8 +122,41 @@
         "Servizio",
         "Esito",
         "Responsabile",
-        "Data verifica"
-      ]
+        "Data verifica",
+        "Tipologia atto",
+        "Contesto verifica",
+        "Seduta / riferimento albo"
+      ],
+      "behavior": {
+        "v": 1,
+        "filters": [
+          {
+            "column": 5,
+            "kind": "values"
+          },
+          {
+            "column": 6,
+            "kind": "values"
+          }
+        ],
+        "fields": [
+          {
+            "column": 5,
+            "options": [
+              "Delibera di Giunta",
+              "Delibera di Consiglio",
+              "Determina"
+            ]
+          },
+          {
+            "column": 6,
+            "options": [
+              "Iscritta all’ordine del giorno",
+              "Pubblicata all’albo"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "regole-normative",
@@ -584,6 +644,13 @@
       "description": "Dettaglio della fase con bozza e apertura o creazione della scadenza corrispondente.",
       "role": "detail",
       "pageId": "percorso-programmazione"
+    },
+    {
+      "name": "VerificaGuidataAtti",
+      "title": "Controlli guidati degli atti",
+      "description": "Verifiche umane contestuali con evidenze, segnalazioni e registrazione nell’audit in memoria.",
+      "role": "detail",
+      "pageId": "pre-verifica"
     }
   ]
 }
