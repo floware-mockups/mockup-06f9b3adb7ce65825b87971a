@@ -370,11 +370,296 @@
         "Motivazione",
         "Data"
       ]
+    },
+    {
+      "id": "scadenze-programmazione",
+      "title": "Scadenze della programmazione",
+      "description": "Scadenzario dimostrativo degli adempimenti di programmazione, con ufficio responsabile, riferimento normativo e stato. Le scadenze e i riferimenti sono esempi da verificare.",
+      "metrics": [],
+      "columns": [
+        "Descrizione",
+        "Data",
+        "Ufficio",
+        "Responsabile",
+        "Riferimento normativo",
+        "Ricorrenza",
+        "Completata"
+      ],
+      "rows": [
+        [
+          "Pubblicazione del Piano integrato di attività e organizzazione",
+          "+3",
+          "Segreteria",
+          "Bianchi",
+          "articolo 6 del decreto-legge 9 giugno 2021, n. 80",
+          "ogni anno",
+          "—"
+        ],
+        [
+          "Relazione annuale del Responsabile della prevenzione della corruzione",
+          "-2",
+          "Segreteria",
+          "Bianchi",
+          "articolo 1, comma 14, della legge 6 novembre 2012, n. 190",
+          "ogni anno",
+          "—"
+        ],
+        [
+          "Approvazione del rendiconto",
+          "+12",
+          "Ragioneria",
+          "Verdi",
+          "articolo 227 del decreto legislativo 18 agosto 2000, n. 267",
+          "ogni anno",
+          "—"
+        ],
+        [
+          "Verifica degli equilibri di bilancio",
+          "+5",
+          "Ragioneria",
+          "Verdi",
+          "articolo 193 del decreto legislativo 18 agosto 2000, n. 267",
+          "ogni anno",
+          "—"
+        ],
+        [
+          "Certificazione dei crediti sulla piattaforma",
+          "+20",
+          "Ragioneria",
+          "Neri",
+          "—",
+          "nessuna",
+          "—"
+        ],
+        [
+          "Aggiornamento della sezione Amministrazione trasparente",
+          "+6",
+          "Segreteria",
+          "Gallo",
+          "decreto legislativo 14 marzo 2013, n. 33",
+          "nessuna",
+          "—"
+        ],
+        [
+          "Invio del conto annuale del personale",
+          "+45",
+          "Personale",
+          "Rizzi",
+          "—",
+          "nessuna",
+          "—"
+        ],
+        [
+          "Piano delle ferie del personale",
+          "+28",
+          "Personale",
+          "Rizzi",
+          "—",
+          "nessuna",
+          "—"
+        ],
+        [
+          "Rinnovo della convenzione per la mensa scolastica",
+          "+60",
+          "Servizi sociali",
+          "Conti",
+          "—",
+          "nessuna",
+          "—"
+        ],
+        [
+          "Censimento delle autorizzazioni paesaggistiche",
+          "+90",
+          "Tecnico",
+          "Marino",
+          "—",
+          "nessuna",
+          "—"
+        ],
+        [
+          "Verifica degli impianti antincendio delle scuole",
+          "+15",
+          "Tecnico",
+          "Marino",
+          "—",
+          "nessuna",
+          "—"
+        ],
+        [
+          "Relazione sulla performance",
+          "+38",
+          "Segreteria",
+          "Bianchi",
+          "articolo 10 del decreto legislativo 27 ottobre 2009, n. 150",
+          "ogni anno",
+          "—"
+        ],
+        [
+          "Comunicazione dei dati delle gare",
+          "+2",
+          "Ragioneria",
+          "Neri",
+          "—",
+          "nessuna",
+          "—"
+        ],
+        [
+          "Revisione dell'albo dei presidenti di seggio",
+          "+75",
+          "Demografici",
+          "Ferri",
+          "—",
+          "nessuna",
+          "—"
+        ],
+        [
+          "Aggiornamento del registro dei trattamenti dei dati",
+          "+33",
+          "Segreteria",
+          "Gallo",
+          "—",
+          "nessuna",
+          "—"
+        ]
+      ],
+      "form": [],
+      "kind": "deadlines",
+      "deadlines": {
+        "dateColumn": 1,
+        "descriptionColumn": 0,
+        "officeColumn": 2,
+        "ownerColumn": 3,
+        "normColumn": 4,
+        "recurrenceColumn": 5,
+        "completedColumn": 6
+      }
+    },
+    {
+      "id": "percorso-programmazione",
+      "title": "Percorso DUP–bilancio–PIAO",
+      "description": "Percorso dimostrativo: aprire il Dettaglio di una fase per preparare una bozza e collegare una scadenza. Verificare termini, proroghe, competenze, regime dell’ente e testi vigenti. La verifica normativa registrata è una dichiarazione umana, non una certificazione automatica.",
+      "metrics": [],
+      "columns": [
+        "Fase",
+        "Ufficio",
+        "Termine da verificare",
+        "Riferimenti",
+        "Stato",
+        "Verifica normativa",
+        "Contenuti istruttori",
+        "Bozza"
+      ],
+      "rows": [
+        [
+          "1. Presentazione DUP",
+          "Ragioneria e uffici di settore",
+          "31 luglio dell’anno precedente; verificare disciplina applicabile",
+          "D.lgs. 267/2000, art. 170; d.lgs. 118/2011, allegato 4/1, principio della programmazione",
+          "Da istruire",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "2. Nota di aggiornamento DUP",
+          "Ragioneria e uffici di settore",
+          "15 novembre dell’anno precedente, ove necessaria; verificare condizioni e proroghe",
+          "D.lgs. 267/2000, art. 170; d.lgs. 118/2011, allegato 4/1",
+          "Da istruire",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "3. Bilancio di previsione",
+          "Ragioneria",
+          "31 dicembre dell’anno precedente, salvo differimenti da verificare",
+          "D.lgs. 267/2000, artt. 151, 162 e 174; d.lgs. 118/2011 e allegati 4/1 e 9",
+          "Da istruire",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "4. PEG e raccordo gestionale",
+          "Ragioneria e direzione",
+          "Entro 20 giorni dall’approvazione del bilancio; verificare obblighi ed esenzioni",
+          "D.lgs. 267/2000, art. 169; d.lgs. 118/2011, allegato 4/1; raccordo con PIAO",
+          "Da istruire",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "5. Adozione e pubblicazione PIAO",
+          "Segreteria, personale e uffici di settore",
+          "31 gennaio; in caso di differimento del bilancio verificare il termine di 30 giorni previsto dal DM 132/2022 e le disposizioni annuali",
+          "DL 80/2021, art. 6, convertito dalla L. 113/2021; DPR 81/2022; DM 132/2022, artt. 6–8; linee guida PIAO DFP e indicazioni ANAC applicabili, con versione da verificare",
+          "Da istruire",
+          "—",
+          "—",
+          "—"
+        ]
+      ],
+      "form": [
+        "Fase",
+        "Ufficio",
+        "Termine da verificare",
+        "Riferimenti",
+        "Stato",
+        "Verifica normativa",
+        "Contenuti istruttori"
+      ],
+      "statusColumn": 4,
+      "behavior": {
+        "v": 1,
+        "filters": [
+          {
+            "column": 1,
+            "kind": "values"
+          },
+          {
+            "column": 4,
+            "kind": "values"
+          }
+        ],
+        "fields": [
+          {
+            "column": 4,
+            "options": [
+              "Da istruire",
+              "In istruttoria",
+              "Bozza da revisionare",
+              "Bozza revisionata"
+            ]
+          }
+        ]
+      },
+      "files": [
+        "export"
+      ]
     }
   ],
   "layout": "cruscotto",
   "theme": {
     "palette": "ardesia",
     "fonts": "istituzionale"
-  }
+  },
+  "custom": [
+    {
+      "name": "RaccordoProgrammazione",
+      "title": "Percorso di programmazione",
+      "description": "Collegamento dal calendario alle fasi di programmazione.",
+      "role": "section",
+      "pageId": "scadenze-programmazione",
+      "position": "top"
+    },
+    {
+      "name": "OfficinaAttiProgrammazione",
+      "title": "Istruttoria e bozza della fase",
+      "description": "Modello compilabile con controllo di completezza, revisione dichiarata e raccordo allo scadenzario.",
+      "role": "detail",
+      "pageId": "percorso-programmazione"
+    }
+  ]
 }
