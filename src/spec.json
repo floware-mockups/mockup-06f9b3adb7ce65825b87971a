@@ -614,6 +614,176 @@
       "files": [
         "export"
       ]
+    },
+    {
+      "id": "programmazione-piao",
+      "title": "Programmazione dei piani del PIAO",
+      "description": "Quadro dimostrativo per programmare le sezioni del Piano integrato di attività e organizzazione e seguirne l’avanzamento. Contenuti, competenze e termini sono da verificare per l’ente.",
+      "metrics": [
+        {
+          "label": "Sezioni programmate",
+          "value": "8"
+        },
+        {
+          "label": "Da istruire",
+          "value": "8"
+        },
+        {
+          "label": "Uffici coinvolti",
+          "value": "5"
+        }
+      ],
+      "columns": [
+        "Sezione del PIAO",
+        "Obiettivo o contenuto",
+        "Ufficio responsabile",
+        "Scadenza",
+        "Stato",
+        "Raccordo"
+      ],
+      "rows": [
+        [
+          "Valore pubblico",
+          "Definire risultati attesi per la comunità e indicatori di impatto",
+          "Segreteria e uffici di settore",
+          "31/01/2027",
+          "Da istruire",
+          "DUP e obiettivi strategici"
+        ],
+        [
+          "Performance",
+          "Programmare obiettivi organizzativi e individuali e relativi indicatori",
+          "Direzione e responsabili di servizio",
+          "31/01/2027",
+          "Da istruire",
+          "Bilancio e PEG"
+        ],
+        [
+          "Rischi corruttivi e trasparenza",
+          "Valutare i rischi, programmare misure e obblighi di pubblicazione",
+          "Responsabile della prevenzione e uffici competenti",
+          "31/01/2027",
+          "Da istruire",
+          "Obblighi di pubblicazione"
+        ],
+        [
+          "Organizzazione e capitale umano",
+          "Pianificare assetto organizzativo, fabbisogni e gestione del personale",
+          "Personale e direzione",
+          "31/01/2027",
+          "Da istruire",
+          "Bilancio e programmazione del personale"
+        ],
+        [
+          "Lavoro agile",
+          "Definire modalità organizzative, attività e condizioni di attuazione",
+          "Personale e responsabili di servizio",
+          "31/01/2027",
+          "Da istruire",
+          "Organizzazione e performance"
+        ],
+        [
+          "Formazione",
+          "Rilevare i fabbisogni e programmare interventi formativi",
+          "Personale e uffici di settore",
+          "31/01/2027",
+          "Da istruire",
+          "Competenze e obiettivi di performance"
+        ],
+        [
+          "Fabbisogni di personale e reclutamento",
+          "Programmare esigenze, assunzioni e copertura dei posti",
+          "Personale e ragioneria",
+          "31/01/2027",
+          "Da istruire",
+          "Bilancio e vincoli assunzionali"
+        ],
+        [
+          "Pari opportunità",
+          "Programmare misure e azioni per l’equilibrio e le pari opportunità",
+          "Personale e comitato competente",
+          "31/01/2027",
+          "Da istruire",
+          "Organizzazione e gestione del personale"
+        ]
+      ],
+      "form": [
+        "Sezione del PIAO",
+        "Obiettivo o contenuto",
+        "Ufficio responsabile",
+        "Scadenza",
+        "Stato",
+        "Raccordo"
+      ],
+      "statusColumn": 4
+    },
+    {
+      "id": "bozze-programmazione",
+      "title": "Bozze degli atti di programmazione",
+      "description": "Bozze dimostrative da verificare e adattare. Nessuna attestazione normativa, adozione o trasmissione automatica.",
+      "metrics": [],
+      "columns": [
+        "Collegamento",
+        "Fase",
+        "Adempimento",
+        "Scadenza",
+        "Ufficio",
+        "Tipo",
+        "Bozza",
+        "ODG"
+      ],
+      "rows": [
+        [
+          "Presentazione del DUP",
+          "1. Presentazione DUP",
+          "Presentazione del DUP",
+          "31/07/2026",
+          "Ragioneria e uffici di settore",
+          "Delibera",
+          "BOZZA DIMOSTRATIVA. Presentazione DUP: raccogliere contributi e schema del documento. Completare proposta, pareri e allegati; verificare fonti, competenza e termine.",
+          "Non proposta"
+        ],
+        [
+          "Approvazione del bilancio di previsione",
+          "3. Bilancio di previsione",
+          "Approvazione del bilancio di previsione",
+          "31/12/2026",
+          "Ragioneria",
+          "Relazione istruttoria",
+          "BOZZA DIMOSTRATIVA. Bilancio: raccogliere previsioni, prospetti ed evidenze sugli equilibri. Documentare raccordo con DUP e questioni aperte. Verificare pareri, fonti e termini.",
+          "Non proposta"
+        ],
+        [
+          "PIAO: Formazione",
+          "5. Adozione e pubblicazione PIAO",
+          "Formazione",
+          "31/01/2027",
+          "Personale e uffici di settore",
+          "Determina",
+          "BOZZA DIMOSTRATIVA. Formazione: descrivere fabbisogni, attività e risorse. Completare il dispositivo gestionale dopo verifica dei presupposti. Non costituisce affidamento o impegno.",
+          "Non proposta"
+        ],
+        [
+          "Adozione e pubblicazione del PIAO",
+          "5. Adozione e pubblicazione PIAO",
+          "Adozione e pubblicazione del PIAO",
+          "31/01/2027",
+          "Segreteria e uffici di settore",
+          "Nota preparatoria",
+          "BOZZA DIMOSTRATIVA. Richiedere contributi, indicatori e allegati agli uffici. Documentare raccordi con DUP, bilancio e PEG. Definire tempi interni e verificare disciplina applicabile.",
+          "Non proposta"
+        ]
+      ],
+      "form": [
+        "Collegamento",
+        "Fase",
+        "Adempimento",
+        "Scadenza",
+        "Ufficio",
+        "Tipo",
+        "Bozza",
+        "ODG"
+      ]
     }
   ],
   "layout": "cruscotto",
@@ -631,26 +801,18 @@
       "position": "top"
     },
     {
-      "name": "RaccordoProgrammazione",
-      "title": "Percorso di programmazione",
-      "description": "Raccordo visibile dalle scadenze alle fasi collegate.",
-      "role": "section",
-      "pageId": "scadenze-programmazione",
-      "position": "top"
-    },
-    {
-      "name": "OfficinaAttiProgrammazione",
-      "title": "Istruttoria e bozza della fase",
-      "description": "Dettaglio della fase con bozza e apertura o creazione della scadenza corrispondente.",
-      "role": "detail",
-      "pageId": "percorso-programmazione"
-    },
-    {
       "name": "VerificaGuidataAtti",
       "title": "Controlli guidati degli atti",
       "description": "Verifiche umane contestuali con evidenze, segnalazioni e registrazione nell’audit in memoria.",
       "role": "detail",
       "pageId": "pre-verifica"
+    },
+    {
+      "name": "RaccordoProgrammazione",
+      "title": "Atti collegati e promemoria",
+      "description": "Preparazione e modifica delle bozze nelle tre pagine, con promemoria e proposte ODG esplicite.",
+      "role": "section",
+      "position": "top"
     }
   ]
 }
