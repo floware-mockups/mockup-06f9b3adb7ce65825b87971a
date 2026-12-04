@@ -1,0 +1,380 @@
+{
+  "title": "Supporto alla decisione e tracciabilità degli atti",
+  "description": "Cruscotto per la pre-verifica delle proposte, la revisione delle regole normative e il monitoraggio degli obblighi di pubblicazione. I controlli generano segnalazioni da sottoporre a valutazione umana; ogni superamento richiede una motivazione registrata.",
+  "accent": "indigo",
+  "pages": [
+    {
+      "id": "pre-verifica",
+      "title": "Pre-verifica degli atti",
+      "description": "Panoramica delle proposte esaminate dal motore di regole. Gli esiti sono indicazioni operative, non attestazioni automatiche.",
+      "metrics": [
+        {
+          "label": "Proposte in verifica",
+          "value": "12"
+        },
+        {
+          "label": "Esiti bloccanti",
+          "value": "3"
+        },
+        {
+          "label": "Avvisi da valutare",
+          "value": "7"
+        },
+        {
+          "label": "Controlli superati",
+          "value": "18"
+        }
+      ],
+      "columns": [
+        "Atto",
+        "Servizio",
+        "Esito",
+        "Responsabile",
+        "Data verifica"
+      ],
+      "rows": [
+        [
+          "Delibera Vela-042",
+          "Servizi Nubi",
+          "Avviso",
+          "Ufficio Lumo",
+          "18/03/2026"
+        ],
+        [
+          "Delibera Lumo-018",
+          "Bilancio Vela",
+          "Bloccante",
+          "Ufficio Nubi",
+          "18/03/2026"
+        ],
+        [
+          "Determina Nubi-107",
+          "Lavori Vela",
+          "Superato",
+          "Ufficio Lumo",
+          "17/03/2026"
+        ],
+        [
+          "Delibera Seta-031",
+          "Ambiente Lumo",
+          "Avviso",
+          "Ufficio Vela",
+          "17/03/2026"
+        ],
+        [
+          "Determina Brina-064",
+          "Acquisti Nubi",
+          "Bloccante",
+          "Ufficio Seta",
+          "16/03/2026"
+        ],
+        [
+          "Delibera Riva-025",
+          "Servizi Vela",
+          "Superato",
+          "Ufficio Brina",
+          "16/03/2026"
+        ],
+        [
+          "Determina Menta-089",
+          "Bilancio Seta",
+          "Avviso",
+          "Ufficio Riva",
+          "15/03/2026"
+        ],
+        [
+          "Delibera Alba-013",
+          "Lavori Nubi",
+          "Superato",
+          "Ufficio Menta",
+          "15/03/2026"
+        ]
+      ],
+      "form": [
+        "Atto",
+        "Servizio",
+        "Esito",
+        "Responsabile",
+        "Data verifica"
+      ]
+    },
+    {
+      "id": "regole-normative",
+      "title": "Regole e riferimenti normativi",
+      "description": "Regole versionate con intervalli di vigenza e data di revisione. I riferimenti da verificare sono segnalati prima di essere usati nei controlli.",
+      "metrics": [
+        {
+          "label": "Regole attive",
+          "value": "24"
+        },
+        {
+          "label": "Da revisionare",
+          "value": "4"
+        },
+        {
+          "label": "Verificate di recente",
+          "value": "19"
+        }
+      ],
+      "columns": [
+        "Regola",
+        "Ambito",
+        "Stato",
+        "Valida dal",
+        "Ultima verifica"
+      ],
+      "rows": [
+        [
+          "Parere contabile",
+          "Regolarità formale",
+          "Attiva",
+          "01/01/2025",
+          "12/03/2026"
+        ],
+        [
+          "Competenza organo",
+          "Procedimento",
+          "Attiva",
+          "01/01/2025",
+          "10/03/2026"
+        ],
+        [
+          "Coerenza importo",
+          "Contabilità",
+          "Attiva",
+          "15/02/2025",
+          "09/03/2026"
+        ],
+        [
+          "Riferimenti citati",
+          "Testo atto",
+          "Da revisionare",
+          "01/06/2024",
+          "04/02/2026"
+        ],
+        [
+          "CIG presente",
+          "Affidamenti",
+          "Attiva",
+          "01/01/2025",
+          "08/03/2026"
+        ],
+        [
+          "Verifica allegati",
+          "Completezza",
+          "Attiva",
+          "01/03/2025",
+          "07/03/2026"
+        ],
+        [
+          "Scadenza norma",
+          "Vigenza",
+          "Da revisionare",
+          "01/01/2024",
+          "02/02/2026"
+        ],
+        [
+          "Data e numerazione",
+          "Formalità",
+          "Attiva",
+          "01/01/2025",
+          "06/03/2026"
+        ]
+      ],
+      "form": [
+        "Regola",
+        "Ambito",
+        "Stato",
+        "Valida dal",
+        "Ultima verifica"
+      ]
+    },
+    {
+      "id": "obblighi-pubblicazione",
+      "title": "Obblighi di pubblicazione",
+      "description": "Monitoraggio delle scadenze e della completezza dei dati da sottoporre a controllo prima della pubblicazione.",
+      "metrics": [
+        {
+          "label": "Obblighi in scadenza",
+          "value": "5"
+        },
+        {
+          "label": "In attesa di revisione",
+          "value": "6"
+        },
+        {
+          "label": "Completati",
+          "value": "14"
+        }
+      ],
+      "columns": [
+        "Adempimento",
+        "Sezione",
+        "Stato",
+        "Scadenza",
+        "Ufficio"
+      ],
+      "rows": [
+        [
+          "Esiti affidamenti Vela",
+          "Contratti",
+          "In revisione",
+          "24/03/2026",
+          "Ufficio Lumo"
+        ],
+        [
+          "Atti di concessione Nubi",
+          "Sovvenzioni",
+          "In attesa",
+          "25/03/2026",
+          "Ufficio Seta"
+        ],
+        [
+          "Provvedimenti Lumo",
+          "Provvedimenti",
+          "Completato",
+          "20/03/2026",
+          "Ufficio Vela"
+        ],
+        [
+          "Piano misure Brina",
+          "Prevenzione",
+          "In revisione",
+          "27/03/2026",
+          "Ufficio Riva"
+        ],
+        [
+          "Dati incarichi Alba",
+          "Incarichi",
+          "In attesa",
+          "28/03/2026",
+          "Ufficio Menta"
+        ],
+        [
+          "Registro accessi Riva",
+          "Accesso civico",
+          "Completato",
+          "19/03/2026",
+          "Ufficio Brina"
+        ],
+        [
+          "Aggiornamento contratti Seta",
+          "Contratti",
+          "In revisione",
+          "29/03/2026",
+          "Ufficio Nubi"
+        ],
+        [
+          "Misure trasparenza Menta",
+          "Prevenzione",
+          "In attesa",
+          "30/03/2026",
+          "Ufficio Alba"
+        ]
+      ],
+      "form": [
+        "Adempimento",
+        "Sezione",
+        "Stato",
+        "Scadenza",
+        "Ufficio"
+      ]
+    },
+    {
+      "id": "audit-superamenti",
+      "title": "Audit e superamenti motivati",
+      "description": "Registro delle segnalazioni, delle decisioni umane e delle motivazioni associate, utile per verifiche e reportistica.",
+      "metrics": [
+        {
+          "label": "Segnalazioni registrate",
+          "value": "31"
+        },
+        {
+          "label": "Superamenti motivati",
+          "value": "4"
+        },
+        {
+          "label": "In attesa di motivazione",
+          "value": "2"
+        }
+      ],
+      "columns": [
+        "Riferimento",
+        "Tipo evento",
+        "Esito",
+        "Motivazione",
+        "Data"
+      ],
+      "rows": [
+        [
+          "Delibera Vela-042",
+          "Avviso valutato",
+          "Superato",
+          "Dato verificato dall'ufficio",
+          "18/03/2026"
+        ],
+        [
+          "Delibera Lumo-018",
+          "Controllo regola",
+          "Da valutare",
+          "Motivazione non ancora inserita",
+          "18/03/2026"
+        ],
+        [
+          "Determina Nubi-107",
+          "Controllo completato",
+          "Confermato",
+          "Esito accolto dal responsabile",
+          "17/03/2026"
+        ],
+        [
+          "Delibera Seta-031",
+          "Override",
+          "Superato",
+          "Riferimento aggiornato in istruttoria",
+          "17/03/2026"
+        ],
+        [
+          "Determina Brina-064",
+          "Segnalazione",
+          "Da valutare",
+          "Valutazione richiesta al servizio",
+          "16/03/2026"
+        ],
+        [
+          "Delibera Riva-025",
+          "Controllo completato",
+          "Confermato",
+          "Verifica formale conclusa",
+          "16/03/2026"
+        ],
+        [
+          "Determina Menta-089",
+          "Override",
+          "Superato",
+          "Scostamento documentato",
+          "15/03/2026"
+        ],
+        [
+          "Delibera Alba-013",
+          "Controllo completato",
+          "Confermato",
+          "Esito registrato dall'ufficio",
+          "15/03/2026"
+        ]
+      ],
+      "form": [
+        "Riferimento",
+        "Tipo evento",
+        "Esito",
+        "Motivazione",
+        "Data"
+      ]
+    }
+  ],
+  "layout": "cruscotto",
+  "theme": {
+    "palette": "ardesia",
+    "fonts": "istituzionale"
+  }
+}
