@@ -363,7 +363,9 @@
         "Tipo evento",
         "Esito",
         "Motivazione",
-        "Data"
+        "Data",
+        "Responsabile",
+        "Dati atto validati"
       ],
       "rows": [
         [
@@ -371,56 +373,72 @@
           "Avviso valutato",
           "Superato",
           "Dato verificato dall'ufficio",
-          "18/03/2026"
+          "18/03/2026",
+          "—",
+          "—"
         ],
         [
           "Delibera Lumo-018",
           "Controllo regola",
           "Da valutare",
           "Motivazione non ancora inserita",
-          "18/03/2026"
+          "18/03/2026",
+          "—",
+          "—"
         ],
         [
           "Determina Nubi-107",
           "Controllo completato",
           "Confermato",
           "Esito accolto dal responsabile",
-          "17/03/2026"
+          "17/03/2026",
+          "—",
+          "—"
         ],
         [
           "Delibera Seta-031",
           "Override",
           "Superato",
           "Riferimento aggiornato in istruttoria",
-          "17/03/2026"
+          "17/03/2026",
+          "—",
+          "—"
         ],
         [
           "Determina Brina-064",
           "Segnalazione",
           "Da valutare",
           "Valutazione richiesta al servizio",
-          "16/03/2026"
+          "16/03/2026",
+          "—",
+          "—"
         ],
         [
           "Delibera Riva-025",
           "Controllo completato",
           "Confermato",
           "Verifica formale conclusa",
-          "16/03/2026"
+          "16/03/2026",
+          "—",
+          "—"
         ],
         [
           "Determina Menta-089",
           "Override",
           "Superato",
           "Scostamento documentato",
-          "15/03/2026"
+          "15/03/2026",
+          "—",
+          "—"
         ],
         [
           "Delibera Alba-013",
           "Controllo completato",
           "Confermato",
           "Esito registrato dall'ufficio",
-          "15/03/2026"
+          "15/03/2026",
+          "—",
+          "—"
         ]
       ],
       "form": [
@@ -801,18 +819,26 @@
       "position": "top"
     },
     {
-      "name": "VerificaGuidataAtti",
-      "title": "Controlli guidati degli atti",
-      "description": "Verifiche umane contestuali con evidenze, segnalazioni e registrazione nell’audit in memoria.",
-      "role": "detail",
-      "pageId": "pre-verifica"
-    },
-    {
       "name": "RaccordoProgrammazione",
       "title": "Atti collegati e promemoria",
       "description": "Preparazione e modifica delle bozze nelle tre pagine, con promemoria e proposte ODG esplicite.",
       "role": "section",
       "position": "top"
+    },
+    {
+      "name": "VerificaGuidataAtti",
+      "title": "Controlli e validazione della motivazione",
+      "description": "Verifica umana e decisione esplicita sulla motivazione con registrazione nell’audit.",
+      "role": "detail",
+      "pageId": "pre-verifica"
+    },
+    {
+      "name": "StatoValidazioneMotivazione",
+      "title": "Validazione della motivazione",
+      "description": "Distingue l’esito tecnico dalla validazione riferita ai dati attuali dell’atto.",
+      "role": "cell",
+      "pageId": "pre-verifica",
+      "column": "Esito"
     }
   ]
 }

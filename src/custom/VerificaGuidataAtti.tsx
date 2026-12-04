@@ -5,53 +5,46 @@ const { setTimeout, setInterval, clearTimeout, clearInterval } = customTimers("V
 import { useState } from "react";
 import { Drawer, Button, Field, Select, TextArea, Checkbox, Badge, useTable, usePrototype } from "../floware";
 export default function VerificaGuidataAtti({ pageId, rowIndex, close }) {__mk();
- const table = useTable(pageId);
- const audit = useTable("audit-superamenti");
+ const t = useTable(pageId);
+ const a = useTable("audit-superamenti");
  const { notify } = usePrototype();
  const [risposte, setRisposte] = useState({});
  const [note, setNote] = useState({});
- const [decisioni, setDecisioni] = useState({});
  const [motivi, setMotivi] = useState({});
  const [conferme, setConferme] = useState({});
- const [salvati, setSalvati] = useState({});
- if (!table) return null;
- const nomi = ["Atto", "Tipologia atto", "Contesto verifica", "Seduta / riferimento albo"];
- const indici = nomi.map(n => (__mk(), table.column(n)));
- const r = table.rows[rowIndex];
- if (!r || indici.some(i => (__mk(), i < 0))) return <Drawer title="Controlli guidati" onClose={close}><p>Dati dell’atto non disponibili.</p></Drawer>;
+ if (!t) return null;
+ const nomi = ["Atto","Responsabile","Tipologia atto","Contesto verifica","Seduta / riferimento albo"];
+ const indici = nomi.map(n => (__mk(), t.column(n)));
+ const r = t.rows[rowIndex];
+ if (!r || indici.some(i => (__mk(), i < 0))) return <Drawer title="Verifica guidata" onClose={close}><p>Dati necessari mancanti.</p></Drawer>;
  const dati = indici.map(i => (__mk(), r[i] || ""));
  const atto = dati[0];
- const tipo = dati[1];
- const contesto = dati[2];
- const riferimento = dati[3];
- const firma = String(rowIndex) + "¦" + r.join("¦");
+ const responsabile = dati[1];
+ const tipo = dati[2];
+ const contesto = dati[3];
+ const riferimento = dati[4];
+ const firma = r.map(v => (__mk(), String(v.length) + ":" + v)).join("|");
+ const chiave = String(rowIndex) + "|" + firma;
  const determina = tipo === "Determina";
- const delibera = tipo === "Delibera di Giunta" || tipo === "Delibera di Consiglio";
- const coerente = (determina && contesto === "Pubblicata all’albo") || (delibera && contesto === "Iscritta all’ordine del giorno");
- const valido = coerente && Boolean(riferimento.trim()) && riferimento.trim() !== "—";
- const controlli = [
- "Competenza: verificare " + (determina ? "attribuzioni del responsabile e poteri di adozione" : tipo === "Delibera di Giunta" ? "attribuzioni della Giunta rispetto a Consiglio e gestione" : "attribuzioni del Consiglio e procedimento applicabile"),
- determina ? "Albo: confrontare atto adottato e versione pubblicata; verificare numero, date, durata e allegati rispetto al riferimento indicato" : "Ordine del giorno: confrontare oggetto e versione della proposta con la seduta indicata; verificare convocazione e disponibilità degli allegati",
- "Pareri e profili contabili: verificare necessità, presenza e coerenza dei pareri, copertura e impegni ove applicabili",
- "Istruttoria: verificare motivazione, presupposti, allegati, riferimenti normativi vigenti e disciplina applicabile",
- determina ? "Pubblicazione: verificare completezza, dati da oscurare ed eventuali distinti obblighi di trasparenza" : "Procedimento: verificare passaggi richiesti, eventuale immediata eseguibilità e adempimenti successivi, se previsti"
- ];
- const chiave = n => (__mk(), firma + "¦" + String(n));
- const scrivi = (setter, oggetto, k, v) => {__mk(); const nuovi = { ...oggetto }; nuovi[k] = v; setter(nuovi); const c = { ...conferme }; c[firma] = false; setConferme(c); const s = { ...salvati }; s[firma] = false; setSalvati(s); };
- const esiti = controlli.map((c, n) => {__mk(); const k = chiave(n); return risposte[k] || "Da verificare"; });
- const completa = esiti.every(e => (__mk(), e !== "Da verificare"));
- const problemi = esiti.filter(e => (__mk(), e === "Segnalazione")).length;
- const evidenze = controlli.every((c, n) => {__mk(); const k = chiave(n); return Boolean((note[k] || "").trim()); });
- const decisione = decisioni[firma] || "Richiedere integrazioni";
- const motivo = motivi[firma] || "";
- const auditPronto = audit && ["Riferimento","Tipo evento","Esito","Motivazione","Data"].every(n => (__mk(), audit.column(n) >= 0));
- const registra = () => {__mk();
- if (!valido || !completa || !evidenze || !motivo.trim() || !conferme[firma] || !auditPronto || salvati[firma]) return;
- if (audit.rows.length >= 30) { notify("Registro pieno: nessuna registrazione aggiunta."); return; }
- const riepilogo = controlli.map((c, n) => {__mk(); const k = chiave(n); return c + ": " + esiti[n] + ". Evidenza: " + note[k]; }).join("\n");
- audit.addRow({ Riferimento: atto, "Tipo evento": "Pre-verifica umana guidata", Esito: decisione, Motivazione: tipo + " — " + contesto + " — " + riferimento + "\n" + riepilogo + "\nDecisione motivata: " + motivo, Data: new Date().toLocaleDateString("it-IT") });
- const s = { ...salvati }; s[firma] = true; setSalvati(s);
- notify("Valutazione umana registrata nell’audit in memoria. Esito dell’atto invariato.");
+ const coerente = determina ? contesto === "Pubblicata all’albo" : ["Delibera di Giunta","Delibera di Consiglio"].includes(tipo) && contesto === "Iscritta all’ordine del giorno";
+ const valido = coerente && Boolean(riferimento.trim()) && riferimento.trim() !== "—" && Boolean(responsabile.trim()) && responsabile.trim() !== "—";
+ const controlli = ["Competenza e poteri", determina ? "Corrispondenza tra atto e pubblicazione all’albo" : "Corrispondenza tra proposta e ordine del giorno", "Pareri, copertura e profili contabili ove applicabili", "Motivazione, presupposti, allegati e fonti vigenti", "Procedimento, pubblicazione e tutela dei dati"];
+ const k = n => (__mk(), chiave + "#" + String(n));
+ const cambia = (setter, oggetto, campo, valore) => {__mk(); const nuovi = { ...oggetto }; nuovi[campo] = valore; setter(nuovi); const c = { ...conferme }; c[chiave] = false; setConferme(c); };
+ const motivo = motivi[chiave] || "";
+ const completa = controlli.every((c,n) => {__mk(); const campo = k(n); return Boolean(risposte[campo]) && Boolean((note[campo] || "").trim()); });
+ const pronto = a && ["Riferimento","Tipo evento","Esito","Motivazione","Data","Responsabile","Dati atto validati"].every(n => (__mk(), a.column(n) >= 0));
+ const eventi = pronto ? a.rows.filter(v => (__mk(), a.value(v,"Riferimento") === atto && a.value(v,"Tipo evento") === "Validazione motivazione")) : [];
+ const ultimo = eventi.length ? eventi[eventi.length - 1] : null;
+ const attuale = ultimo && a.value(ultimo,"Dati atto validati") === firma && a.value(ultimo,"Responsabile") === responsabile;
+ const approvata = attuale && a.value(ultimo,"Esito") === "Approvata" && Boolean(a.value(ultimo,"Motivazione").trim()) && Boolean(a.value(ultimo,"Data").trim());
+ const registra = esito => {__mk();
+ if (!pronto || !valido || !motivo.trim() || !conferme[chiave] || (esito === "Approvata" && !completa)) return;
+ if (a.rows.length >= 30) { notify("Registro pieno: decisione non registrata."); return; }
+ const riepilogo = controlli.map((c,n) => {__mk(); const campo = k(n); return c + ": " + (risposte[campo] || "Da verificare") + ". Evidenza: " + (note[campo] || "Non fornita"); }).join("\n");
+ a.addRow({ Riferimento: atto, "Tipo evento": "Validazione motivazione", Esito: esito, Motivazione: "Motivazione della decisione: " + motivo.trim() + "\n" + riepilogo, Data: new Date().toISOString(), Responsabile: responsabile, "Dati atto validati": firma });
+ const c = { ...conferme }; c[chiave] = false; setConferme(c);
+ notify(esito === "Approvata" ? "Motivazione approvata nell’audit in memoria." : "Motivazione rifiutata: atto non validato.");
  };
- return <Drawer title="Pre-verifica guidata" onClose={close} footer={<Button onClick={close}>Chiudi</Button>}><div className="grid gap-4"><p>Supporto alla valutazione umana, non attestazione di legittimità. Nessuna lettura automatica dei documenti o verifica delle fonti: ogni risposta richiede un riscontro dell’ufficio.</p><Field label="Atto">{atto}</Field><Field label="Tipologia atto">{tipo}</Field><Field label="Contesto verifica">{contesto}</Field><Field label="Seduta / riferimento albo">{riferimento || "Mancante"}</Field>{!valido ? <p className="text-(--mk-danger)">Contesto non coerente, tipologia non supportata o riferimento mancante. Correggere i dati dell’atto nella tabella prima di procedere. Per le determine già pubblicate il controllo riguarda la pubblicazione esistente, non è una verifica preventiva dell’adozione.</p> : <><p>{determina ? "Controllo della determina già pubblicata all’albo: non sostituisce i controlli precedenti all’adozione." : "Controllo della proposta iscritta all’ordine del giorno, prima della valutazione dell’organo."}</p>{controlli.map((c, n) => {__mk(); const k = chiave(n); return <div key={k} className="grid gap-2 border-t border-(--mk-divider) pt-3"><p className="font-medium">{n + 1}. {c}</p><Select label="Riscontro umano" value={risposte[k] || "Da verificare"} options={["Da verificare","Riscontro favorevole","Segnalazione","Non applicabile"]} onChange={v => (__mk(), scrivi(setRisposte,risposte,k,v))} /><TextArea label="Evidenza, riferimento documentale o motivo di non applicabilità" value={note[k] || ""} onChange={v => (__mk(), scrivi(setNote,note,k,v))} /></div>; })}<Badge tone={problemi ? "danger" : "neutral"}>{problemi} segnalazioni indicate dall’ufficio</Badge><p>Un riscontro favorevole non certifica l’atto. Le verifiche non completate restano da valutare.</p><Select label="Decisione umana proposta" value={decisione} options={["Richiedere integrazioni","Rimettere alla valutazione competente","Proseguire con segnalazioni motivate"]} onChange={v => (__mk(), scrivi(setDecisioni,decisioni,firma,v))} /><TextArea label="Motivazione della decisione, compreso ogni eventuale superamento delle segnalazioni" value={motivo} onChange={v => (__mk(), scrivi(setMotivi,motivi,firma,v))} /><Checkbox label="Dichiaro di avere svolto i riscontri e motivato la valutazione, senza attestazioni automatiche" checked={Boolean(conferme[firma])} onChange={v => {__mk(); const c = { ...conferme }; c[firma] = v; setConferme(c); }} /><Button disabled={!completa || !evidenze || !motivo.trim() || !conferme[firma] || !auditPronto || Boolean(salvati[firma])} onClick={registra}>Registra valutazione nell’audit</Button>{salvati[firma] && <p>Valutazione registrata. L’esito nella tabella non è stato modificato.</p>}</>}<p className="text-sm text-(--mk-muted)">Dati solo in memoria. Le risposte sono associate ai dati attuali dell’atto: se cambiano occorre ripetere i riscontri. Nessun audit permanente.</p></div></Drawer>;
+ return <Drawer title="Validazione della motivazione" onClose={close} footer={<Button onClick={close}>Chiudi</Button>}><div className="grid gap-3"><p>Valutazione umana dimostrativa, non attestazione di legittimità. Ogni atto richiede motivazione e decisione del responsabile.</p><Field label="Atto">{atto}</Field><Field label="Responsabile di riferimento">{responsabile || "Mancante"}</Field><Field label="Contesto">{tipo} — {contesto} — {riferimento}</Field><Badge tone={approvata ? "primary" : "danger"}>{approvata ? "Motivazione validata" : "Atto non validato"}</Badge>{ultimo && <Field label="Ultima decisione"><p>{a.value(ultimo,"Esito")} — {a.value(ultimo,"Responsabile")} — {a.value(ultimo,"Data")}</p><p className="whitespace-pre-wrap break-words">{a.value(ultimo,"Motivazione")}</p>{!attuale && <p>Dati modificati: ripetere la verifica.</p>}</Field>}<p>L’esito tecnico «Superato» non equivale a validazione. Modificare i dati richiede una nuova approvazione. Per le determine pubblicate il controllo non è preventivo all’adozione.</p>{!valido && <p className="text-(--mk-danger)">Completare responsabile e riferimento e correggere il contesto prima di registrare.</p>}{controlli.map((c,n) => {__mk(); const campo = k(n); return <div key={campo} className="grid gap-2 border-t border-(--mk-divider) pt-2"><p>{n+1}. {c}</p><Select label="Riscontro umano" value={risposte[campo] || "Da verificare"} options={["Da verificare","Favorevole","Segnalazione","Non applicabile"]} onChange={v => (__mk(), cambia(setRisposte,risposte,campo,v === "Da verificare" ? "" : v))} /><TextArea label="Evidenza o motivo di non applicabilità" value={note[campo] || ""} onChange={v => (__mk(), cambia(setNote,note,campo,v))} /></div>; })}<TextArea label="Motivazione obbligatoria, inclusi superamenti o ragioni del rifiuto" value={motivo} onChange={v => (__mk(), cambia(setMotivi,motivi,chiave,v))} /><Checkbox label="Simulo la decisione del responsabile dopo aver esaminato la motivazione" checked={Boolean(conferme[chiave])} onChange={v => {__mk(); const c = { ...conferme }; c[chiave] = v; setConferme(c); }} /><Button disabled={!pronto || !valido || !completa || !motivo.trim() || !conferme[chiave]} onClick={() => (__mk(), registra("Approvata"))}>Approva la motivazione</Button><Button variant="danger" disabled={!pronto || !valido || !motivo.trim() || !conferme[chiave]} onClick={() => (__mk(), registra("Rifiutata"))}>Rifiuta la motivazione</Button><p className="text-sm text-(--mk-muted)">Audit modificabile, solo in memoria. Nessuna verifica del ruolo effettivo. Le modifiche non registrate non sostituiscono la decisione conservata.</p></div></Drawer>;
 }
